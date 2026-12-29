@@ -37,7 +37,12 @@ export function Nav() {
           <Link key={href} href={href} aria-current={here === href || undefined} onPointerEnter={(e) => slide(bead.current!, e.currentTarget)} onFocus={(e) => slide(bead.current!, e.currentTarget)}>{text}</Link>
         ))}
       </nav>
-      {session ? <Link className="cta" href={accountHref}><Goo dark /><span>{accountLabel}</span></Link> : null}
+      <div className="nav-end">
+        <Link href="/settings" className="plan-chip">
+          {session?.quota?.plan === "plus" ? "Plus" : "Free"}
+        </Link>
+        <Link className="cta" href={accountHref}><Goo dark /><span>{accountLabel}</span></Link>
+      </div>
     </header>
   );
 }
